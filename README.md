@@ -1,11 +1,14 @@
 # My Capstone Project
+## The Mind Project
 
 > **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
 
 **Live site:** https://your-app-name.onrender.com
-**Built by:** Your Name, CIS 4720
+**Built by:** Kimberly De La Mora Cardenas, CIS 4720
 
 One or two sentences about what your site keeps track of and who would use it.
+
+A mindfullness excercise tracker and log for iindividuals interested in working on themselves and their wellbeing.
 
 **Database design**
 

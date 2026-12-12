@@ -22,3 +22,40 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
+CREATE TABLE exercises(
+  exercise_id INTEGER PRIMARY KEY,
+  exercise_name TEXT,
+  exercise_description TEXT,
+  exercise_category TEXT,
+  duration_minutes INTEGER
+);
+
+CREATE Table user_exercises(
+  user_exercise_id INTEGER PRIMARY KEY,
+  exercise_id INTEGER,
+  completion_date TEXT,
+  actual_duration_minutes INTEGER,
+  FOREIGN KEY (exercise_id) REFERENCES exercises(exercise_id)
+);
+
+CREATE TABLE reflection_entries(
+  reflection_id INTEGER PRIMARY KEY,
+  user_exercise_id INTEGER,
+  reflection_text TEXT,
+  reflection_date TEXT,
+  mood_rating INTEGER,
+  FOREIGN KEY (user_exercise_id) REFERENCES user_exercises(user_exercise_id)
+);
+
+CREATE VIEW exercise_catalog AS
+SELECT exercises.exercise_id, exercises.exercise_name, exercises.exercise_description,exercises.exercise_category, exercises.duration_minutes, user_exercises.completion_date
+FROM exercises
+LEFT JOIN user_exercises ON exercises.exercise_id = user_exercises.exercise_id;
+
+CREATE TRIGGER check_exercise_name
+BEFORE INSERT ON exercises
+FOR EACH ROW
+WHEN TRIM(NEW.exercise_name) = ''
+BEGIN
+  SELECT RAISE(ABORT, 'Exercise name cannot be empty');
+END;

@@ -10,3 +10,9 @@
    The library version: projects/library_example/queries/search.sql
    Write your SQL below this comment. */
 
+SELECT exercise_id AS id, exercise_name AS "Exercise Name", exercise_category AS "Category", duration_minutes AS "Duration (minutes)"
+FROM exercises
+WHERE exercise_name LIKE '%' || :term || '%'
+OR exercise_category LIKE '%' || :term || '%'
+OR CAST(duration_minutes AS TEXT) LIKE '%' || :term || '%'
+ORDER BY exercise_name;

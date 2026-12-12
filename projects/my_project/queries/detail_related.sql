@@ -6,3 +6,11 @@
    The library version: projects/library_example/queries/detail_related.sql
    Write your SQL below this comment. */
 
+SELECT
+   reflection_text AS "Reflection",
+   reflection_date AS "Date of Reflection",
+   mood_rating AS "Mood Rating"
+FROM user_exercises
+JOIN reflection_entries ON user_exercises.user_exercise_id = reflection_entries.user_exercise_id
+WHERE user_exercises.exercise_id = :id
+ORDER BY reflection_date DESC;

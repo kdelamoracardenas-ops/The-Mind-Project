@@ -7,3 +7,5 @@
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
 
+Insert into exercises (exercise_name, exercise_description, exercise_category, duration_minutes) 
+Values (:exercise_name, :exercise_description, :exercise_category, :duration_minutes);

@@ -2,30 +2,30 @@
 # the guide (docs/04-write-your-sql.md). Change only the text inside the
 # quotes. projects/library_example/settings.py shows every one filled in.
 
-SITE_NAME = "My Capstone Project"            # the name at the top of every page
-TAGLINE = "One sentence about what this site keeps track of."
-ICON = "database"                            # any icon name from icons.getbootstrap.com
+SITE_NAME = "The Mind Project"            # the name at the top of every page
+TAGLINE = "A mindfulness tracker and journal, for your well being and personal growth."  # a short description
+ICON = "leaf"                            # any icon name from icons.getbootstrap.com
 
-YOUR_NAME = "Your Name"
+YOUR_NAME = "Kimberly De La Mora Cardenas"                 # your name, for the footer
 COURSE = "CIS 4720"                          # or CIS 2020
-GITHUB_URL = ""                              # your repository address, once you have one
+GITHUB_URL = "https://github.com/kdelamoracardenas-ops"                              # your repository address, once you have one
 
 # What one row on the Browse page is called, for example "recipe" and "recipes"
-ITEM = "item"
-ITEMS = "items"
+ITEM = "Exercise"
+ITEMS = "Exercises"
 
-BROWSE_TITLE = "All items"
-BROWSE_INTRO = "Every item, in order. Click one to see its details."
+BROWSE_TITLE = "All exercises"
+BROWSE_INTRO = "Every wellnesss exercise to fuel your body and restore your mind, in order by date added. Click one to see its details and related information."
 
-DETAIL_RELATED_TITLE = "Related rows"
+DETAIL_RELATED_TITLE = "User Reflections"
 DETAIL_RELATED_EMPTY = "Nothing related to this one yet."
 
-SEARCH_HINT = "Search by name"
+SEARCH_HINT = "Search by exercise name."
 
-REPORT_TITLE = "Summary"
-REPORT_INTRO = "One sentence about what this report counts or averages."
+REPORT_TITLE = "Wellness Exercises by Category"
+REPORT_INTRO = "A log of all exercise categories and their average duration, to help you choose the right exercise for you."
 
-ADD_TITLE = "Add an item"
+ADD_TITLE = "Add A Mindful Reflection"
 
 # One entry for each box on the Add page, in the order they should appear.
 # The name must match a placeholder in queries/add.sql (name "title" fills
@@ -43,4 +43,9 @@ ADD_TITLE = "Add an item"
 #        "options": "queries/add_options.sql", "required": True},
 #       {"name": "pages", "label": "Pages", "type": "number"},
 #   ]
-ADD_FORM = []
+ADD_FORM = [
+    {"name": "exercise_name", "label": "Exercise Name", "type": "text", "required": True},
+    {"name": "exercise_category", "label": "Exercise Category", "type": "text", "required": True},
+    {"name": "exercise_description", "label": "Exercise Description", "type": "text"},
+    {"name": "duration_minutes", "label": "Duration (minutes)", "type": "number"},  
+]
