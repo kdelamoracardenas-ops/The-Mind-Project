@@ -2,8 +2,8 @@
 # the guide (docs/04-write-your-sql.md). Change only the text inside the
 # quotes. projects/library_example/settings.py shows every one filled in.
 
-SITE_NAME = "The Mind Project"            # the name at the top of every page
-TAGLINE = "A mindfulness tracker and journal, for your well being and personal growth."  # a short description
+SITE_NAME = "The Self Project"            # the name at the top of every page
+TAGLINE = "A mindfulness tracker and journal, for your well being and personal growth. Work on you for you."  # a short description
 ICON = "leaf"                            # any icon name from icons.getbootstrap.com
 
 YOUR_NAME = "Kimberly De La Mora Cardenas"                 # your name, for the footer
